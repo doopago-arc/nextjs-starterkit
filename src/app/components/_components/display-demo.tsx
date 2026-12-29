@@ -6,12 +6,6 @@ import {
 } from "@/components/ui/accordion";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-} from "@/components/ui/pagination";
 import { Separator } from "@/components/ui/separator";
 import {
   Table,
@@ -24,6 +18,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { DemoBlock } from "./demo-block";
+import { PaginationDemo } from "./pagination-demo";
 
 export function DisplayDemo() {
   return (
@@ -73,20 +68,7 @@ export function DisplayDemo() {
           </Accordion>
         </TabsContent>
       </Tabs>
-      <Pagination>
-        <PaginationContent>
-          {[1, 2, 3].map((page) => (
-            <PaginationItem key={page}>
-              <PaginationLink
-                href={page === 1 ? "/components" : `/components?page=${page}`}
-                isActive={page === 1}
-              >
-                {page}
-              </PaginationLink>
-            </PaginationItem>
-          ))}
-        </PaginationContent>
-      </Pagination>
+      <PaginationDemo />
     </DemoBlock>
   );
 }
